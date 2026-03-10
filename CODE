@@ -1,0 +1,39 @@
+#define soilSensor A0
+#define vibration D5
+#define led D6
+#define buzzer D7
+
+void setup() {
+
+  Serial.begin(9600);
+
+  pinMode(vibration, INPUT);
+  pinMode(led, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+
+}
+
+void loop() {
+
+  int soilValue = analogRead(soilSensor);
+  int vibrationValue = digitalRead(vibration);
+
+  Serial.print("Soil Moisture: ");
+  Serial.println(soilValue);
+
+  if(soilValue > 700 || vibrationValue == HIGH)
+  {
+    digitalWrite(led, HIGH);
+    digitalWrite(buzzer, HIGH);
+
+    Serial.println("Landslide Risk Detected!");
+  }
+  else
+  {
+    digitalWrite(led, LOW);
+    digitalWrite(buzzer, LOW);
+  }
+
+  delay(2000);
+
+}
